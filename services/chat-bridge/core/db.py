@@ -93,6 +93,11 @@ def _run_migrations(conn):
             is_collapsed INTEGER NOT NULL DEFAULT 0,
             created_at INTEGER NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS link_previews (
+            url TEXT PRIMARY KEY,
+            data TEXT NOT NULL,
+            fetched_at INTEGER NOT NULL
+        );
     """)
     _run_idempotent_alter(conn, "channel_members", "role", "TEXT")
     _run_idempotent_alter(conn, "messages", "reply_to", "INTEGER REFERENCES messages(id) ON DELETE SET NULL")
